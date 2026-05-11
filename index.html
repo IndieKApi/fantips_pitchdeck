@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>FanTips.live — Investor Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════════════════
+   TOKENS & RESET
+══════════════════════════════════════════════════ */
+:root{
+  --ink:     #09070F;
+  --deep:    #110D20;
+  --mid:     #1C1535;
+  --panel:   #231B3A;
+  --violet:  #6D28D9;
+  --violet2: #7C3AED;
+  --lilac:   #A78BFA;
+  --lavender:#EDE9FE;
+  --amber:   #F59E0B;
+  --gold:    #FCD34D;
+  --amber-d: #B45309;
+  --green:   #059669;
+  --green-l: #D1FAE5;
+  --red:     #DC2626;
+  --red-l:   #FEE2E2;
+  --rose:    #F43F5E;
+  --pink:    #EC4899;
+  --sky:     #38BDF8;
+  --white:   #FFFFFF;
+  --cloud:   #F5F3FF;
+  --mist:    #EDE9FE;
+  --smoke:   #6B7280;
+  --text-dk: #1C1535;
+  --r: 14px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Syne',sans-serif;background:var(--ink);color:var(--white);overflow-x:hidden;cursor:default}
+
+/* ── NOISE ── */
+body::after{content:'';position:fixed;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9998;opacity:.6}
+
+/* ══════════════════════════════════════════════════
+   NAV
+══════════════════════════════════════════════════ */
+#topnav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.85rem 3rem;
+  background:rgba(9,7,15,.88);
+  backdrop-filter:blur(20px) saturate(1.4);
+  border-bottom:1px solid rgba(109,40,217,.22);
+  transition:padding .3s;
+}
+.nav-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.45rem;font-weight:700;
+  color:var(--amber);letter-spacing:.04em;text-decoration:none;
+}
+.nav-brand span{color:var(--white);font-weight:400}
+.slide-dots{display:flex;gap:.55rem;align-items:center}
+.dot{
+  width:7px;height:7px;border-radius:50%;
+  background:rgba(167,139,250,.3);border:none;cursor:pointer;
+  transition:all .25s;padding:0;
+}
+.dot.active,.dot:hover{background:var(--amber);transform:scale(1.4)}
+.nav-cta{
+  font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:.5rem 1.3rem;border-radius:6px;
+  background:var(--amber);color:var(--ink);text-decoration:none;
+  transition:background .2s,transform .2s;
+}
+.nav-cta:hover{background:var(--amber-d);transform:translateY(-1px)}
+
+/* ══════════════════════════════════════════════════
+   SLIDE SYSTEM
+══════════════════════════════════════════════════ */
+.slide{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:6.5rem 3rem 4rem;
+  position:relative;overflow:hidden;
+  scroll-snap-align:start;
+}
+.slide-inner{max-width:1120px;width:100%;margin:0 auto}
+
+/* slide counter badge */
+.slide-num{
+  position:absolute;bottom:2rem;right:2.5rem;
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;
+  color:rgba(167,139,250,.4);letter-spacing:.1em;
+}
+
+/* ── backgrounds ── */
+.bg-dark  {background:var(--ink)}
+.bg-deep  {background:var(--deep)}
+.bg-mid   {background:var(--mid)}
+.bg-light {background:var(--cloud);color:var(--text-dk)}
+.bg-mist  {background:var(--mist);color:var(--text-dk)}
+
+/* ══════════════════════════════════════════════════
+   SHARED TYPE
+══════════════════════════════════════════════════ */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:1.1rem;
+}
+.eyebrow::before{content:'';display:block;width:1.8rem;height:2px;background:var(--amber)}
+
+.eyebrow-light{color:var(--violet2)}
+.eyebrow-light::before{background:var(--violet2)}
+
+.display{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,6vw,5.5rem);
+  font-weight:700;line-height:1.04;
+  margin-bottom:1.1rem;
+}
+.display-sm{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,3.4rem);
+  font-weight:700;line-height:1.1;
+  margin-bottom:.9rem;
+}
+.gold{color:var(--amber)}
+.lilac{color:var(--lilac)}
+.hl-green{color:var(--green)}
+.hl-red{color:var(--red)}
+
+.lead{font-size:1.05rem;line-height:1.75;font-weight:400;opacity:.75;max-width:580px;margin-bottom:2rem}
+.lead-dk{color:rgba(28,21,53,.7)}
+
+/* ══════════════════════════════════════════════════
+   ORBS / DECORATIVE
+══════════════════════════════════════════════════ */
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
+.orb-v{background:rgba(109,40,217,.22)}
+.orb-a{background:rgba(245,158,11,.12)}
+.orb-p{background:rgba(236,72,153,.1)}
+
+/* ══════════════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.18s}.d3{transition-delay:.28s}
+.d4{transition-delay:.38s}.d5{transition-delay:.48s}.d6{transition-delay:.58s}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 1 — COVER
+══════════════════════════════════════════════════ */
+#s1{background:var(--ink);min-height:100vh}
+.cover-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:5rem;align-items:center}
+.cover-badge{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:rgba(109,40,217,.18);border:1px solid rgba(109,40,217,.45);
+  border-radius:100px;padding:.4rem 1.1rem;
+  font-size:.75rem;color:var(--lilac);letter-spacing:.06em;font-weight:500;
+  margin-bottom:1.8rem;
+}
+.cover-badge .dot-live{
+  width:7px;height:7px;border-radius:50%;background:var(--rose);
+  animation:pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.cover-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.5rem,8vw,7rem);
+  font-weight:700;line-height:.98;
+  margin-bottom:1.4rem;
+}
+.cover-title .sub{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1rem,2vw,1.5rem);
+  font-weight:400;color:rgba(255,255,255,.5);
+  display:block;margin-top:.6rem;letter-spacing:.02em;
+}
+.cover-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1.15rem;
+  color:var(--lilac);line-height:1.7;
+  border-left:3px solid var(--violet2);
+  padding-left:1.2rem;margin-bottom:2rem;
+  max-width:500px;
+}
+.cover-cta{
+  display:inline-flex;align-items:center;gap:.7rem;
+  background:var(--amber);color:var(--ink);
+  font-size:.9rem;font-weight:700;letter-spacing:.04em;
+  padding:.85rem 2rem;border-radius:8px;text-decoration:none;
+  transition:all .25s;
+}
+.cover-cta:hover{background:var(--amber-d);transform:translateY(-3px);box-shadow:0 12px 35px rgba(245,158,11,.3)}
+
+/* right panel */
+.cover-panel{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(167,139,250,.2);
+  border-radius:16px;padding:2.2rem;
+  display:flex;flex-direction:column;gap:1.2rem;
+}
+.cp-stat{
+  background:rgba(255,255,255,.05);border-radius:10px;
+  padding:1.1rem 1.3rem;
+  border-left:3px solid var(--amber);
+  transition:background .2s;
+}
+.cp-stat:hover{background:rgba(109,40,217,.15)}
+.cp-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;font-weight:700;color:var(--amber);line-height:1;
+}
+.cp-lbl{font-size:.8rem;color:rgba(167,139,250,.7);margin-top:.3rem}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 2 — MARKET
+══════════════════════════════════════════════════ */
+#s2{background:var(--cloud);color:var(--text-dk)}
+.mkt-head{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:2.5rem}
+.mkt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.mkt-card{
+  border-radius:14px;padding:1.7rem 1.4rem;
+  border-left:5px solid;
+  box-shadow:0 4px 24px rgba(0,0,0,.07);
+  transition:transform .22s,box-shadow .22s;
+  position:relative;overflow:hidden;
+}
+.mkt-card::after{
+  content:'';position:absolute;top:0;right:0;width:80px;height:80px;
+  border-radius:50%;opacity:.12;transform:translate(30px,-30px);
+}
+.mkt-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,.13)}
+.mkt-card.v{background:#EDE9FE;border-color:var(--violet2)}
+.mkt-card.v::after{background:var(--violet2)}
+.mkt-card.g{background:#D1FAE5;border-color:var(--green)}
+.mkt-card.g::after{background:var(--green)}
+.mkt-card.a{background:#FEF3C7;border-color:var(--amber)}
+.mkt-card.a::after{background:var(--amber)}
+.mkt-card.r{background:#FEE2E2;border-color:var(--rose)}
+.mkt-card.r::after{background:var(--rose)}
+.mkt-card.s{background:#E0F2FE;border-color:var(--sky)}
+.mkt-card.s::after{background:var(--sky)}
+.mc-big{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.6rem;font-weight:700;line-height:1;margin-bottom:.3rem;
+}
+.mkt-card.v .mc-big{color:var(--violet2)}
+.mkt-card.g .mc-big{color:var(--green)}
+.mkt-card.a .mc-big{color:var(--amber-d)}
+.mkt-card.r .mc-big{color:var(--rose)}
+.mkt-card.s .mc-big{color:#0369A1}
+.mc-sub{font-size:.72rem;font-style:italic;opacity:.6;margin-bottom:.7rem}
+.mc-lbl{font-size:.85rem;color:#374151;line-height:1.5}
+
+/* span last card full width */
+.mkt-card.wide{grid-column:span 2}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 3 — BHARAT
+══════════════════════════════════════════════════ */
+#s3{background:var(--deep)}
+.bharat-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.bstat-list{display:flex;flex-direction:column;gap:.9rem;margin-top:1.5rem}
+.bstat{
+  display:grid;grid-template-columns:90px 1fr;align-items:center;gap:1rem;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:10px;padding:1rem 1.2rem;
+  transition:background .2s,border-color .2s;
+}
+.bstat:hover{background:rgba(109,40,217,.12);border-color:rgba(109,40,217,.4)}
+.bstat-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.9rem;font-weight:700;
+}
+.bstat-t{font-size:.85rem;color:rgba(167,139,250,.75);line-height:1.5}
+
+/* big UPI panel */
+.upi-box{
+  background:linear-gradient(145deg,rgba(28,21,53,.95),rgba(17,13,32,.98));
+  border:1px solid rgba(109,40,217,.35);border-radius:18px;
+  padding:2.8rem 2.2rem;text-align:center;
+  box-shadow:0 0 60px rgba(109,40,217,.12);
+}
+.upi-tag{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:.7rem}
+.upi-huge{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(5rem,12vw,9rem);font-weight:700;
+  color:var(--white);line-height:.9;margin-bottom:.4rem;
+}
+.upi-desc{font-size:.9rem;color:rgba(167,139,250,.65);margin-bottom:1.6rem}
+.upi-rule{height:1px;background:rgba(91,33,182,.35);margin:1.5rem 0}
+.upi-txn{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.2rem;font-weight:700;color:var(--amber);line-height:1;
+}
+.upi-txn-s{font-size:.82rem;color:rgba(167,139,250,.6);margin-top:.3rem;margin-bottom:1.3rem}
+.upi-quote{font-style:italic;font-size:.88rem;color:rgba(255,255,255,.4);line-height:1.7}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 4 — PROBLEM
+══════════════════════════════════════════════════ */
+#s4{background:var(--cloud);color:var(--text-dk)}
+.prob-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin-top:2rem}
+.prob-card{
+  border-radius:14px;padding:1.8rem;
+  border-left:5px solid;
+  box-shadow:0 2px 20px rgba(0,0,0,.07);
+  transition:transform .22s;
+}
+.prob-card:hover{transform:translateY(-3px)}
+.prob-card.rd{background:var(--red-l);border-color:var(--red)}
+.prob-card.am{background:#FEF3C7;border-color:var(--amber)}
+.prob-card.gy{background:#F3F4F6;border-color:#9CA3AF}
+.prob-big{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.8rem;font-weight:700;line-height:1;margin-bottom:.5rem;
+}
+.prob-card.rd .prob-big{color:var(--red)}
+.prob-card.am .prob-big{color:var(--amber-d)}
+.prob-card.gy .prob-big{color:#374151}
+.prob-lbl{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--text-dk)}
+.prob-desc{font-size:.85rem;color:#6B7280;line-height:1.6}
+.prob-quote{
+  margin-top:1.8rem;
+  background:var(--ink);border-radius:12px;
+  padding:1.4rem 1.8rem;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1.3rem;color:var(--amber);
+  border-left:4px solid var(--amber);
+}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 5 — SOLUTION
+══════════════════════════════════════════════════ */
+#s5{background:var(--ink)}
+.sol-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:start}
+.sol-badge{
+  background:rgba(28,21,53,.9);border:2px solid var(--amber);border-radius:18px;
+  padding:3rem 2rem;text-align:center;position:relative;overflow:hidden;
+}
+.sol-badge::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 30%,rgba(245,158,11,.1),transparent 65%);
+}
+.sol-pct{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(7rem,18vw,11rem);font-weight:700;
+  color:var(--amber);line-height:.9;position:relative;
+}
+.sol-unit{font-size:1.3rem;font-weight:700;color:var(--white);margin-bottom:.4rem;
+  font-family:'Cormorant Garamond',serif}
+.sol-vs{font-size:.82rem;color:var(--lilac);font-style:italic;margin-bottom:1.2rem}
+.sol-pill{
+  display:inline-block;background:rgba(5,150,105,.18);
+  border:1px solid var(--green);color:var(--green);
+  font-size:.8rem;font-weight:700;padding:.4rem 1rem;border-radius:100px;
+}
+.feat-stack{display:flex;flex-direction:column;gap:.95rem;padding-top:.3rem}
+.feat{
+  display:flex;gap:1rem;align-items:flex-start;
+  background:rgba(255,255,255,.04);border:1px solid rgba(167,139,250,.18);
+  border-left:4px solid var(--violet2);border-radius:10px;
+  padding:1.1rem 1.3rem;transition:background .2s,border-left-color .2s;
+}
+.feat:hover{background:rgba(109,40,217,.1);border-left-color:var(--amber)}
+.feat-ico{font-size:1.3rem;margin-top:.05rem;flex-shrink:0}
+.feat-t{font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.3rem}
+.feat-d{font-size:.83rem;color:rgba(167,139,250,.7);line-height:1.55}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 6 — DEMO
+══════════════════════════════════════════════════ */
+#s6{background:var(--mid)}
+.demo-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;margin-top:2.5rem;
+  position:relative;
+}
+.demo-steps::before{
+  content:'';position:absolute;
+  top:2.2rem;left:calc(12.5%);right:calc(12.5%);height:2px;
+  background:linear-gradient(90deg,var(--violet2),var(--amber));z-index:0;
+}
+.step{
+  position:relative;z-index:1;
+  background:rgba(255,255,255,.05);border:1px solid rgba(167,139,250,.2);
+  border-radius:14px;padding:1.8rem 1.3rem 1.5rem;text-align:center;
+  transition:background .25s,border-color .25s,transform .25s;
+}
+.step:hover{background:rgba(109,40,217,.15);border-color:rgba(167,139,250,.5);transform:translateY(-5px)}
+.step-n{
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1.2rem;font-size:1rem;font-weight:800;
+  font-family:'JetBrains Mono',monospace;
+}
+.step:nth-child(1) .step-n{background:rgba(109,40,217,.3);border:2px solid var(--violet2);color:var(--lilac)}
+.step:nth-child(2) .step-n{background:rgba(245,158,11,.2);border:2px solid var(--amber);color:var(--gold)}
+.step:nth-child(3) .step-n{background:rgba(5,150,105,.2);border:2px solid var(--green);color:var(--green)}
+.step:nth-child(4) .step-n{background:rgba(244,63,94,.15);border:2px solid var(--rose);color:var(--rose)}
+.step-ico{font-size:2rem;margin-bottom:.9rem;display:block}
+.step-t{font-size:.95rem;font-weight:700;margin-bottom:.5rem}
+.step-d{font-size:.82rem;color:rgba(167,139,250,.65);line-height:1.55}
+
+.demo-trust{
+  margin-top:2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+}
+.trust-chip{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:8px;padding:.8rem 1rem;text-align:center;
+  font-size:.78rem;color:rgba(167,139,250,.7);
+  transition:background .2s;
+}
+.trust-chip strong{display:block;color:var(--white);margin-bottom:.2rem;font-size:.85rem}
+.trust-chip:hover{background:rgba(109,40,217,.15)}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 7 — UNIT ECONOMICS
+══════════════════════════════════════════════════ */
+#s7{background:var(--cloud);color:var(--text-dk)}
+.econ-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:3.5rem;align-items:start}
+.tbl-wrap{overflow:hidden;border-radius:14px;box-shadow:0 6px 40px rgba(0,0,0,.1)}
+table.ec{width:100%;border-collapse:collapse;font-size:.93rem}
+table.ec thead tr{background:var(--ink)}
+table.ec thead th{
+  padding:.95rem 1.3rem;font-size:.78rem;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;color:rgba(167,139,250,.8);
+  text-align:left;
+}
+table.ec thead th:nth-child(2){color:rgba(255,255,255,.5);text-align:center}
+table.ec thead th:nth-child(3){color:var(--amber);text-align:center}
+table.ec tbody tr{background:#fff;border-bottom:1px solid #E5E7EB}
+table.ec tbody tr:nth-child(even){background:var(--cloud)}
+table.ec tbody td{padding:.9rem 1.3rem;color:var(--text-dk)}
+table.ec tbody td:nth-child(2){text-align:center;color:#9CA3AF}
+table.ec tbody td:nth-child(3){text-align:center;color:var(--violet2);font-weight:600}
+table.ec tbody tr.winner{background:var(--mist)}
+table.ec tbody tr.winner td{font-weight:700}
+table.ec tbody tr.winner td:first-child{color:var(--text-dk);font-size:1.05rem}
+table.ec tbody tr.winner td:nth-child(2){
+  color:var(--red);font-size:1.25rem;
+  font-family:'Cormorant Garamond',serif;
+}
+table.ec tbody tr.winner td:nth-child(3){
+  color:var(--green);font-size:1.25rem;
+  font-family:'Cormorant Garamond',serif;
+}
+
+/* right callout */
+.econ-callouts{display:flex;flex-direction:column;gap:1.2rem}
+.ec-call{
+  border-radius:12px;padding:1.6rem;border-left:5px solid;
+  box-shadow:0 2px 16px rgba(0,0,0,.07);
+}
+.ec-call.loss{background:var(--red-l);border-color:var(--red)}
+.ec-call.gain{background:var(--green-l);border-color:var(--green)}
+.ec-call-big{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:700;line-height:1;margin-bottom:.3rem;
+}
+.ec-call.loss .ec-call-big{color:var(--red)}
+.ec-call.gain .ec-call-big{color:var(--green)}
+.ec-call-t{font-size:.9rem;font-weight:700;color:var(--text-dk);margin-bottom:.3rem}
+.ec-call-d{font-size:.8rem;color:#6B7280;line-height:1.55}
+
+.winner-strip{
+  margin-top:1.5rem;
+  background:var(--green-l);border:1.5px solid var(--green);
+  border-radius:10px;padding:1rem 1.4rem;
+  display:flex;align-items:center;gap:.9rem;
+  font-size:.92rem;font-weight:700;color:#065F46;
+}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 8 — WHY NOW
+══════════════════════════════════════════════════ */
+#s8{background:var(--deep)}
+.whynow-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem}
+.wn-card{
+  background:rgba(255,255,255,.04);border:1px solid rgba(167,139,250,.16);
+  border-radius:14px;padding:1.8rem;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.wn-card:hover{background:rgba(109,40,217,.1);border-color:rgba(167,139,250,.4);transform:translateY(-3px)}
+.wn-ico{font-size:2.2rem;margin-bottom:1rem;display:block}
+.wn-t{font-size:1.05rem;font-weight:700;margin-bottom:.5rem}
+.wn-d{font-size:.85rem;color:rgba(167,139,250,.65);line-height:1.6}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 9 — BUSINESS MODEL
+══════════════════════════════════════════════════ */
+#s9{background:var(--cloud);color:var(--text-dk)}
+.biz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2rem}
+.biz-card{
+  background:#fff;border-radius:14px;padding:1.8rem 1.4rem;
+  box-shadow:0 4px 24px rgba(0,0,0,.07);
+  border-top:4px solid;
+  transition:transform .22s,box-shadow .22s;
+  position:relative;overflow:hidden;
+}
+.biz-card:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(0,0,0,.13)}
+.biz-card.c1{border-color:var(--violet2)}
+.biz-card.c2{border-color:var(--amber)}
+.biz-card.c3{border-color:var(--green)}
+.biz-card.c4{border-color:var(--sky)}
+.biz-card.c5{border-color:var(--rose)}
+.biz-ico{font-size:2rem;margin-bottom:1rem;display:block}
+.biz-t{font-size:1rem;font-weight:700;color:var(--text-dk);margin-bottom:.5rem}
+.biz-d{font-size:.83rem;color:#6B7280;line-height:1.6}
+.biz-tag{
+  display:inline-block;margin-top:.8rem;
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:.3rem .7rem;border-radius:100px;
+}
+.c1 .biz-tag{background:#EDE9FE;color:var(--violet2)}
+.c2 .biz-tag{background:#FEF3C7;color:var(--amber-d)}
+.c3 .biz-tag{background:#D1FAE5;color:var(--green)}
+.c4 .biz-tag{background:#E0F2FE;color:#0369A1}
+.c5 .biz-tag{background:#FFE4E6;color:var(--red)}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 10 — GO-TO-MARKET
+══════════════════════════════════════════════════ */
+#s10{background:var(--ink)}
+.gtm-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:center}
+.phase-list{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.phase{
+  display:grid;grid-template-columns:60px 1fr;gap:1.2rem;align-items:start;
+  background:rgba(255,255,255,.04);border:1px solid rgba(167,139,250,.15);
+  border-radius:12px;padding:1.2rem 1.4rem;
+  transition:background .2s,border-color .2s;
+}
+.phase:hover{background:rgba(109,40,217,.12);border-color:rgba(109,40,217,.4)}
+.phase-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.5rem;font-weight:700;color:var(--amber);line-height:1;
+}
+.phase-t{font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.35rem}
+.phase-d{font-size:.83rem;color:rgba(167,139,250,.65);line-height:1.55}
+
+/* funnel visual */
+.funnel{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.funnel-row{
+  border-radius:8px;padding:.9rem 1.5rem;text-align:center;
+  font-size:.85rem;font-weight:600;transition:transform .2s;
+}
+.funnel-row:hover{transform:scaleX(1.02)}
+.fr1{background:rgba(109,40,217,.35);border:1px solid rgba(109,40,217,.5);width:100%;color:var(--lilac)}
+.fr2{background:rgba(109,40,217,.25);border:1px solid rgba(109,40,217,.35);width:88%;color:var(--lilac)}
+.fr3{background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.4);width:74%;color:var(--gold)}
+.fr4{background:rgba(5,150,105,.2);border:1px solid rgba(5,150,105,.4);width:58%;color:#34D399}
+.fr5{background:rgba(244,63,94,.2);border:1px solid rgba(244,63,94,.4);width:42%;color:var(--rose)}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 11 — COMPETITIVE
+══════════════════════════════════════════════════ */
+#s11{background:var(--mist);color:var(--text-dk)}
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-top:2rem}
+.comp-table-wrap{overflow:hidden;border-radius:14px;box-shadow:0 4px 30px rgba(0,0,0,.09)}
+table.ct{width:100%;border-collapse:collapse;font-size:.88rem}
+table.ct thead tr{background:var(--ink)}
+table.ct thead th{
+  padding:.85rem 1.2rem;font-size:.75rem;color:rgba(167,139,250,.8);
+  text-align:center;font-weight:700;letter-spacing:.06em
+}
+table.ct thead th:first-child{text-align:left}
+table.ct thead th.gold-h{color:var(--amber)}
+table.ct tbody tr{background:#fff;border-bottom:1px solid #E5E7EB}
+table.ct tbody tr:nth-child(even){background:var(--cloud)}
+table.ct tbody td{padding:.8rem 1.2rem;text-align:center;color:#374151}
+table.ct tbody td:first-child{text-align:left;font-weight:600}
+.tick{color:var(--green);font-size:1.1rem;font-weight:900}
+.cross{color:var(--red);font-size:1rem}
+.part{color:var(--amber-d);font-size:.85rem}
+
+.adv-list{display:flex;flex-direction:column;gap:1rem}
+.adv-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  background:#fff;border-radius:12px;padding:1.2rem 1.4rem;
+  box-shadow:0 2px 14px rgba(0,0,0,.06);
+  border-left:4px solid var(--violet2);
+  transition:transform .2s;
+}
+.adv-item:hover{transform:translateX(4px)}
+.adv-ico{font-size:1.4rem;flex-shrink:0}
+.adv-t{font-size:.9rem;font-weight:700;color:var(--text-dk);margin-bottom:.3rem}
+.adv-d{font-size:.8rem;color:#6B7280;line-height:1.55}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 12 — VISION
+══════════════════════════════════════════════════ */
+#s12{background:var(--ink)}
+.vision-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:4.5rem;align-items:center}
+.vision-rings{position:relative;width:340px;height:340px;margin:0 auto}
+.ring{
+  position:absolute;border-radius:50%;border:1.5px solid;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;font-size:.8rem;font-weight:600;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  padding:.5rem;
+  animation:orbit 18s linear infinite;
+}
+.ring-0{
+  width:80px;height:80px;
+  background:rgba(245,158,11,.2);border-color:var(--amber);
+  color:var(--amber);font-size:.75rem;font-weight:800;
+  animation:none;font-family:'Cormorant Garamond',serif;
+}
+.ring-1{width:150px;height:150px;border-color:rgba(109,40,217,.4);color:rgba(167,139,250,.8);animation-duration:12s}
+.ring-2{width:230px;height:230px;border-color:rgba(167,139,250,.2);color:rgba(167,139,250,.6);animation-duration:20s;animation-direction:reverse}
+.ring-3{width:320px;height:320px;border-color:rgba(245,158,11,.12);color:rgba(245,158,11,.5);animation-duration:30s}
+@keyframes orbit{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.ring-label{position:absolute;transform:rotate(calc(-1 * var(--a)));font-size:.72rem}
+
+.vis-pillars{display:flex;flex-direction:column;gap:1rem}
+.vis-p{
+  display:flex;align-items:center;gap:1.2rem;
+  background:rgba(255,255,255,.04);border:1px solid rgba(167,139,250,.15);
+  border-radius:10px;padding:1rem 1.3rem;
+  transition:background .2s,border-color .2s;
+}
+.vis-p:hover{background:rgba(109,40,217,.12);border-color:rgba(109,40,217,.45)}
+.vis-p-ico{font-size:1.5rem;flex-shrink:0}
+.vis-p-t{font-size:.92rem;font-weight:700;color:var(--white)}
+.vis-p-d{font-size:.8rem;color:rgba(167,139,250,.65);margin-top:.15rem}
+
+/* ══════════════════════════════════════════════════
+   SLIDE 13 — CLOSING
+══════════════════════════════════════════════════ */
+#s13{background:var(--deeper, #060410);min-height:100vh}
+.close-wrap{text-align:center;max-width:760px;margin:0 auto}
+.close-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,7vw,5.5rem);
+  font-weight:700;line-height:1.05;margin-bottom:2rem;
+}
+.close-points{
+  display:flex;flex-direction:column;gap:.9rem;
+  margin-bottom:2.5rem;text-align:left;max-width:600px;margin-left:auto;margin-right:auto;
+}
+.cp{
+  display:flex;align-items:flex-start;gap:1rem;
+  background:rgba(255,255,255,.04);border:1px solid rgba(167,139,250,.14);
+  border-radius:10px;padding:1rem 1.3rem;
+}
+.cp-dot{
+  width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:.3rem;
+}
+.cp-dot.d-v{background:var(--violet2)}
+.cp-dot.d-a{background:var(--amber)}
+.cp-dot.d-g{background:var(--green)}
+.cp-dot.d-r{background:var(--rose)}
+.cp-txt{font-size:.9rem;color:rgba(255,255,255,.75);line-height:1.55}
+.cp-txt strong{color:var(--white)}
+.final-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1.4rem;color:var(--amber);
+  margin-bottom:2.5rem;line-height:1.6;
+}
+.final-cta{
+  display:inline-flex;align-items:center;gap:.8rem;
+  background:var(--amber);color:var(--ink);
+  font-size:1rem;font-weight:800;letter-spacing:.05em;
+  padding:1.1rem 2.8rem;border-radius:10px;text-decoration:none;
+  transition:all .25s;
+}
+.final-cta:hover{background:var(--amber-d);transform:translateY(-4px);box-shadow:0 16px 50px rgba(245,158,11,.35)}
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════ */
+@media(max-width:900px){
+  .cover-grid,.bharat-wrap,.sol-grid,.gtm-grid,.vision-grid,.comp-grid,.econ-wrap{grid-template-columns:1fr}
+  .mkt-grid,.demo-steps,.demo-trust,.biz-grid,.whynow-grid{grid-template-columns:1fr 1fr}
+  .mkt-card.wide{grid-column:span 1}
+  .demo-steps::before{display:none}
+  .funnel{display:none}
+  .topnav .slide-dots{display:none}
+  .vision-rings{width:260px;height:260px}
+}
+@media(max-width:580px){
+  .slide{padding:5.5rem 1.2rem 3rem}
+  .mkt-grid,.demo-steps,.demo-trust,.biz-grid,.whynow-grid,.prob-grid{grid-template-columns:1fr}
+  #topnav{padding:.7rem 1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     NAV
+══════════════════════════════════════════════════ -->
+<nav id="topnav">
+  <a class="nav-brand" href="https://fantips.live">Fan<span>Tips</span>.live</a>
+  <div class="slide-dots" id="dotNav"></div>
+  <a class="nav-cta" href="https://fantips.live">Get Started →</a>
+</nav>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 1 — COVER
+══════════════════════════════════════════════════ -->
+<section class="slide bg-dark" id="s1">
+  <div class="orb orb-v" style="width:700px;height:700px;top:-200px;right:-200px"></div>
+  <div class="orb orb-a" style="width:450px;height:450px;bottom:-100px;left:-100px"></div>
+  <div class="slide-inner">
+    <div class="cover-grid">
+      <div>
+        <div class="cover-badge reveal d1">
+          <span class="dot-live"></span>
+          India's Creator Economy &nbsp;·&nbsp; UPI-Native Infrastructure
+        </div>
+        <h1 class="cover-title reveal d2">
+          <span class="gold">Fan</span>Tips<span class="sub">India's monetization layer for live creators</span>
+        </h1>
+        <blockquote class="cover-quote reveal d3">
+          "Creators shouldn't lose 40–50% of fan support to platform taxes."
+        </blockquote>
+        <p class="lead reveal d4" style="color:rgba(167,139,250,.75)">
+          Building the financial layer for India's livestreaming economy — powered by UPI, designed for Bharat.
+        </p>
+        <a href="https://fantips.live" class="cover-cta reveal d5">
+          Visit FanTips.live &nbsp; →
+        </a>
+      </div>
+      <div class="cover-panel reveal d3">
+        <div class="cp-stat">
+          <div class="cp-val">₹20.8L Cr</div>
+          <div class="cp-lbl">India streaming market by 2030</div>
+        </div>
+        <div class="cp-stat">
+          <div class="cp-val">4%</div>
+          <div class="cp-lbl">FanTips fee vs 30% on YouTube</div>
+        </div>
+        <div class="cp-stat">
+          <div class="cp-val">57%</div>
+          <div class="cp-lbl">More take-home income per tip</div>
+        </div>
+        <div class="cp-stat">
+          <div class="cp-val">20Bn+</div>
+          <div class="cp-lbl">Monthly UPI transactions in India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">01 / 13</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 2 — MARKET
+══════════════════════════════════════════════════ -->
+<section class="slide bg-light" id="s2">
+  <div class="slide-inner">
+    <div class="mkt-head">
+      <div>
+        <div class="eyebrow eyebrow-light reveal">Market Opportunity</div>
+        <h2 class="display-sm reveal d1" style="color:var(--text-dk)">The ₹2.07 Lakh Crore<br/><span style="color:var(--violet2)">Opportunity</span></h2>
+      </div>
+      <p class="lead lead-dk reveal d2" style="max-width:400px">
+        India's live streaming market is one of the fastest growing digital sectors on the planet — and monetisation is still primitive.
+      </p>
+    </div>
+    <div class="mkt-grid">
+      <div class="mkt-card v reveal d1">
+        <div class="mc-big">₹20.78L Cr</div>
+        <div class="mc-sub">$25 Billion</div>
+        <div class="mc-lbl">Total video streaming market projected by 2030 at 24.4% CAGR</div>
+      </div>
+      <div class="mkt-card g reveal d2">
+        <div class="mc-big">78.95%</div>
+        <div class="mc-sub">Market share</div>
+        <div class="mc-lbl">Live streaming's dominance of India's total streaming revenue in 2024</div>
+      </div>
+      <div class="mkt-card a reveal d3">
+        <div class="mc-big">45%</div>
+        <div class="mc-sub">CAGR Growth Rate</div>
+        <div class="mc-lbl">Interactive media growing from ₹3,652 Cr today to ₹26,560 Cr by 2030</div>
+      </div>
+      <div class="mkt-card r reveal d4">
+        <div class="mc-big">₹1,610 Cr</div>
+        <div class="mc-sub">$194 Million</div>
+        <div class="mc-lbl">Gaming livestream market alone, with 2M+ concurrent viewers per event</div>
+      </div>
+      <div class="mkt-card s wide reveal d5">
+        <div class="mc-big">₹3,652 Cr → ₹26,560 Cr</div>
+        <div class="mc-sub">FY2025 → 2030</div>
+        <div class="mc-lbl">Interactive media trajectory — the exact segment FanTips serves with direct creator tipping</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num" style="color:#9CA3AF">02 / 13</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 3 — BHARAT
+══════════════════════════════════════════════════ -->
+<section class="slide bg-deep" id="s3">
+  <div class="orb orb-v" style="width:400px;height:400px;top:-100px;left:40%"></div>
+  <div class="slide-inner">
+    <div class="bharat-wrap">
+      <div>
+        <div class="eyebrow reveal">The Bharat Demographic Shift</div>
+        <h2 class="display-sm reveal d1">Who Is Driving<br/>The Tipping Economy?</h2>
+        <p class="lead reveal d2" style="color:rgba(167,139,250,.7)">
+          India's digital audience is young, mobile-first, and increasingly from outside metro cities — and they engage more on live than anywhere else.
+        </p>
+        <div class="bstat-list">
+          <div class="bstat reveal d2">
+            <div class="bstat-n" style="color:var(--amber)">28.8</div>
+            <div class="bstat-t">India's median age in years — the world's youngest major digital market</div>
+          </div>
+          <div class="bstat reveal d3">
+            <div class="bstat-n" style="color:var(--lilac)">910M+</div>
+            <div class="bstat-t">Millennials &amp; Gen Z users driving digital consumption and live culture</div>
+          </div>
+          <div class="bstat reveal d4">
+            <div class="bstat-n" style="color:var(--green)">70%</div>
+            <div class="bstat-t">Interactive media consumers from Tier-2+ cities — the real Bharat</div>
+          </div>
+          <div class="bstat reveal d5">
+            <div class="bstat-n" style="color:var(--sky)">886M+</div>
+            <div class="bstat-t">Internet users in India; 5G rapidly democratising HD live streaming</div>
+          </div>
+          <div class="bstat reveal d6">
+            <div class="bstat-n" style="color:var(--rose)">10×</div>
+            <div class="bstat-t">More engagement on live streams vs pre-recorded content — directly correlating to higher tip frequency</div>
+          </div>
+        </div>
+      </div>
+      <div class="upi-box reveal d3">
+        <div class="upi-tag">UPI Now Powers</div>
+        <div class="upi-huge">84%</div>
+        <div class="upi-desc">of all digital payments in India</div>
+        <div class="upi-rule"></div>
+        <div class="upi-txn">20 Billion</div>
+        <div class="upi-txn-s">UPI transactions processed in August 2025 alone</div>
+        <div class="upi-quote">The infrastructure for seamless creator tips already exists — FanTips simply unlocks it.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">03 / 13</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 4 — PROBLEM
+══════════════════════════════════════════════════ -->
+<section class="slide bg-light" id="s4">
+  <div class="slide-inner">
+    <div class="eyebrow eyebrow-light" style="color:var(--red)" ><span style="background:var(--red);"></span>The Problem</div>
+    <h2 class="display-sm reveal" style="color:var(--red)">The Revenue Leak</h2>
+    <p class="lead lead-dk reveal d1">Traditional platforms bleed Indian creators dry through layered fees, taxes, and payout delays — the creator earns the least despite creating all the value.</p>
+    <div class="prob-grid">
+      <div class="prob-card rd reveal d1">
+        <div class="prob-big">30%</div>
+        <div class="prob-lbl">YouTube Superchat Cut</div>
+        <div class="prob-desc">A flat 30% platform fee is deducted from every Superchat before the creator sees a single rupee. No negotiation, no alternatives on-platform.</div>
+      </div>
+      <div class="prob-card am reveal d2">
+        <div class="prob-big">~50%</div>
+        <div class="prob-lbl">iOS / Apple Penalty</div>
+        <div class="prob-desc">Donations made through Apple devices can lose up to 50% to stacked Apple App Store + platform fees — punishing both fans and creators.</div>
+      </div>
+      <div class="prob-card rd reveal d3">
+        <div class="prob-big">18%</div>
+        <div class="prob-lbl">GST on Full Amount</div>
+        <div class="prob-desc">A mandatory 18% GST applies to the full Superchat amount — not just the fee — further reducing creator take-home pay significantly.</div>
+      </div>
+      <div class="prob-card gy reveal d4">
+        <div class="prob-big" style="font-size:2.8rem">₹8,300</div>
+        <div class="prob-lbl">High Payout Threshold</div>
+        <div class="prob-desc">Platforms enforce ~₹8,300 ($100) minimum withdrawal limits with monthly payout cycles, creating serious cash flow issues for small creators.</div>
+      </div>
+    </div>
+    <div class="prob-quote reveal d5">
+      "The creator earns the least despite creating all the value."
+    </div>
+  </div>
+  <div class="slide-num" style="color:#9CA3AF">04 / 13</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 5 — SOLUTION
+══════════════════════════════════════════════════ -->
+<section class="slide bg-dark" id="s5">
+  <div class="orb orb-a" style="width:500px;height:500px;top:-150px;right:-150px"></div>
+  <div class="slide-inner">
+    <div class="eyebrow reveal">Enter FanTips</div>
+    <h2 class="display-sm reveal d1">India's UPI-Native<br/>Creator Monetization Layer</h2>
+    <div class="sol-grid" style="margin-top:2rem">
+      <div class="sol-badge reveal d2">
+        <div class="sol-pct">4%</div>
+        <div class="sol-unit">Platform Fee</div>
+        <div class="sol-vs">vs 30% industry standard</div>
+        <div class="sol-pill">Creators keep 86% more</div>
+      </div>
+      <div class="feat-stack">
+        <div class="feat reveal d2">
+          <div class="feat-ico">⚡</div>
+          <div>
+            <div class="feat-t">UPI-Native Direct Donations</div>
+            <div class="feat-d">Leverages India's 84% UPI dominance. Fans scan a QR code — no app downloads, no sign-up, no friction. Just tip instantly.</div>
+          </div>
+        </div>
+        <div class="feat reveal d3">
+          <div class="feat-ico">🎙️</div>
+          <div>
+            <div class="feat-t">OBS Alerts &amp; TTS Integration</div>
+            <div class="feat-d">Real-time on-stream overlays, leaderboards, and text-to-speech audio fire the moment a tip lands — creating the magic live moment.</div>
+          </div>
+        </div>
+        <div class="feat reveal d4">
+          <div class="feat-ico">🏦</div>
+          <div>
+            <div class="feat-t">Direct Settlement to Creator</div>
+            <div class="feat-d">Funds flow Fan → Creator's Razorpay → Creator's Bank. FanTips never holds the principal. Full legal compliance and instant liquidity.</div>
+          </div>
+        </div>
+        <div class="feat reveal d5">
+          <div class="feat-ico">🔍</div>
+          <div>
+            <div class="feat-t">Real-Time Transparency</div>
+            <div class="feat-d">Live dashboard showing every donation, donor, and message. Auto-generated monthly GST invoices on just the 4% fee — not the full amount.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">05 / 13</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 6 — PRODUCT DEMO
+══════════════════════════════════════════════════ -->
+<section class="slide bg-mid" id="s6">
+  <div class="orb orb-p" style="width:500px;height:500px;bottom:-100px;left:-100px"></div>
+  <div class="slide-inner">
+    <div class="eyebrow reveal">Product Demo</div>
+    <h2 class="display-sm reveal d1">The Magic Moment</h2>
+    <p class="lead reveal d2">Four steps from setup to live — trust, simplicity, engagement, and instant gratification in under 10 minutes.</p>
+    <div class="demo-steps">
+      <div class="step reveal d1">
+        <div class="step-n">01</div>
+        <span class="step-ico">🔗</span>
+        <div class="step-t">Creator Connects Razorpay</div>
+        <div class="step-d">One-time setup links the creator's own Razorpay account. FanTips never touches the money directly.</div>
+      </div>
+      <div class="step reveal d2">
+        <div class="step-n">02</div>
+        <span class="step-ico">📱</span>
+        <div class="step-t">Viewer Scans UPI QR</div>
+        <div class="step-d">Fan opens any UPI app — PhonePe, GPay, Paytm — scans the creator's QR and sends any amount instantly.</div>
+      </div>
+      <div class="step reveal d3">
+        <div class="step-n">03</div>
+        <span class="step-ico">🎮</span>
+        <div class="step-t">Live OBS Alert Fires</div>
+        <div class="step-d">The tip triggers a real-time on-screen alert with the donor's name, message, and TTS audio — pure magic on stream.</div>
+      </div>
+      <div class="step reveal d4">
+        <div class="step-n">04</div>
+        <span class="step-ico">💸</span>
+        <div class="step-t">Money Lands Instantly</div>
+        <div class="step-d">Settlement goes directly to the creator's account in real time. No thresholds. No monthly cycles. Zero lag.</div>
+      </div>
+    </div>
+    <div class="demo-trust">
+      <div class="trust-chip reveal d2"><strong>Trust</strong>Razorpay-powered settlement</div>
+      <div class="trust-chip reveal d3"><strong>Simplicity</strong>10-minute total setup</div>
+      <div class="trust-chip reveal d4"><strong>Engagement</strong>Live donor leaderboard</div>
+      <div class="trust-chip reveal d5"><strong>Instant</strong>Real-time UPI settlement</div>
+    </div>
+  </div>
+  <div class="slide-num">06 / 13</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 7 — UNIT ECONOMICS
+══════════════════════════════════════════════════ -->
+<section class="slide bg-light" id="s7">
+  <div class="slide-inner">
+    <div class="eyebrow eyebrow-light reveal">Comparative Unit Economics</div>
+    <h2 class="display-sm reveal d1" style="color:var(--text-dk)">What a ₹500 Tip<br/><span style="color:var(--violet2)">Actually Earns</span></h2>
+    <div class="econ-wrap" style="margin-top:2rem">
+      <div>
+        <div class="tbl-wrap reveal d2">
+          <table class="ec">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>YouTube Superchat</th>
+                <th class="gold-h">FanTips.live</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Gross Donation</td>
+                <td>₹500.00</td>
+                <td>₹500.00</td>
+              </tr>
+              <tr>
+                <td>Platform Fee</td>
+                <td>₹150.00 <small style="opacity:.6">(30%)</small></td>
+                <td>₹20.00 <small>(4%)</small></td>
+              </tr>
+              <tr>
+                <td>GST Impact</td>
+                <td>₹76.27 <small style="opacity:.6">(18% on total)</small></td>
+                <td>₹3.60 <small>(18% on fee only)</small></td>
+              </tr>
+              <tr>
+                <td>Payment / Gateway Fee</td>
+                <td style="color:#9CA3AF">High / Variable</td>
+                <td>₹10.00 <small>(2%)</small></td>
+              </tr>
+              <tr class="winner">
+                <td>🏆 Net to Creator</td>
+                <td>₹296.61</td>
+                <td>₹466.40</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="winner-strip reveal d3">
+          <span>🎉</span>
+          <span>Creator earns <strong>₹169.79 more</strong> — a <strong>57% increase</strong> in take-home pay per tip.</span>
+        </div>
+      </div>
+      <div class="econ-callouts">
+        <div class="ec-call loss reveal d2">
+          <div class="ec-call-big">₹203.39</div>
+          <div class="ec-call-t">Lost on YouTube</div>
+          <div class="ec-call-d">Over 40% of every donation disappears into platform fees, taxes, and OS charges — money the creator earned and never sees.</div>
+        </div>
+        <div class="ec-call gain reveal d3">
+          <div class="ec-call-big">₹466.40</div>
+          <div class="ec-call-t">Kept with FanTips</div>
+          <div class="ec-call-d">93% of every donation reaches the creator's bank account. Only a transparent 4% fee + gateway cost is deducted.</div>
+        </div>
+        <div class="ec-call gain reveal d4" style="background:#EDE9FE;border-color:var(--violet2)">
+          <div class="ec-call-big" style="color:var(--violet2)">57%</div>
+          <div class="ec-call-t" style="color:var(--text-dk)">More Income Per Viewer</div>
+          <div class="ec-call-d">At scale, this difference compounds dramatically. A creator earning ₹1L/month via YouTube keeps just ₹59K. On FanTips: ₹93K+.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num" style="color:#9CA3AF">07 / 13</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 8 — WHY NOW
+══════════════════════════════════════════════════ -->
+<section class="slide bg-deep" id="s8">
+  <div class="orb orb-v" style="width:600px;height:600px;top:-200px;right:-200px"></div>
+  <div class="slide-inner">
+    <div class="eyebrow reveal">Why Now?</div>
+    <h2 class="display-sm reveal d1">Perfect Timing</h2>
+    <p class="lead reveal d2" style="color:rgba(167,139,250,.7)">Four converging forces have created a once-in-a-decade window for India's native creator monetization infrastructure.</p>
+    <div class="whynow-grid">
+      <div class="wn-card reveal d1">
+        <span class="wn-ico">📲</span>
+        <div class="wn-t">UPI Normalized Microtransactions</div>
+        <div class="wn-d">India's 20Bn+ monthly UPI transactions have trained hundreds of millions to transact frictionlessly with their phones — tipping is simply the next use case.</div>
+      </div>
+      <div class="wn-card reveal d2">
+        <span class="wn-ico">🚀</span>
+        <div class="wn-t">Creator Economy Explosion</div>
+        <div class="wn-d">India's creator base is growing at 45% CAGR. Millions of creators — from gaming streamers to regional educators — are going live daily and monetizing poorly.</div>
+      </div>
+      <div class="wn-card reveal d3">
+        <span class="wn-ico">💡</span>
+        <div class="wn-t">Shift to Direct Monetization</div>
+        <div class="wn-d">Creators are waking up to the math: ad revenue is volatile and thin. Direct fan support via tipping is predictable, scalable, and community-building.</div>
+      </div>
+      <div class="wn-card reveal d4">
+        <span class="wn-ico">🛍️</span>
+        <div class="wn-t">Live Commerce About to Explode</div>
+        <div class="wn-d">India's live commerce market is projected to reach ₹11.66 lakh crore by 2033 at 46.2% CAGR. Tipping is the gateway behavior that builds this economy.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">08 / 13</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 9 — BUSINESS MODEL
+══════════════════════════════════════════════════ -->
+<section class="slide bg-light" id="s9">
+  <div class="slide-inner">
+    <div class="eyebrow eyebrow-light reveal">Business Model</div>
+    <h2 class="display-sm reveal d1" style="color:var(--text-dk)">How FanTips <span style="color:var(--violet2)">Makes Money</span></h2>
+    <p class="lead lead-dk reveal d2">Multiple revenue streams designed to grow with the creator ecosystem.</p>
+    <div class="biz-grid">
+      <div class="biz-card c1 reveal d1">
+        <span class="biz-ico">💳</span>
+        <div class="biz-t">4% Platform Fee</div>
+        <div class="biz-d">Core revenue on every transaction. Applied only on the platform side — transparent, predictable, and aligned with creator success. We earn more when creators earn more.</div>
+        <span class="biz-tag">Core Revenue</span>
+      </div>
+      <div class="biz-card c2 reveal d2">
+        <span class="biz-ico">🎨</span>
+        <div class="biz-t">Premium Alert Packs</div>
+        <div class="biz-d">Custom OBS alert animations, sound effects, and branded overlays. Creators buy and gift premium visual experiences to enhance their stream production value.</div>
+        <span class="biz-tag">Recurring</span>
+      </div>
+      <div class="biz-card c3 reveal d3">
+        <span class="biz-ico">🤖</span>
+        <div class="biz-t">AI Moderation Tools</div>
+        <div class="biz-d">Smart filtering to block inappropriate tip messages, auto-moderate content, and protect creators from harassment in real time — a paid safety layer.</div>
+        <span class="biz-tag">SaaS Add-On</span>
+      </div>
+      <div class="biz-card c4 reveal d4">
+        <span class="biz-ico">📊</span>
+        <div class="biz-t">Advanced Analytics</div>
+        <div class="biz-d">Deep audience intelligence: top tipper patterns, optimal streaming times, revenue forecasting, and community health scores — sold as a creator growth tool.</div>
+        <span class="biz-tag">Premium Tier</span>
+      </div>
+      <div class="biz-card c5 reveal d5">
+        <span class="biz-ico">🤝</span>
+        <div class="biz-t">Sponsorship Integrations</div>
+        <div class="biz-d">Brand-sponsored tip challenges, matched donations, and in-stream product integrations connect brands directly with creator communities — performance-based revenue.</div>
+        <span class="biz-tag">Brand Revenue</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num" style="color:#9CA3AF">09 / 13</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 10 — GTM
+══════════════════════════════════════════════════ -->
+<section class="slide bg-dark" id="s10">
+  <div class="orb orb-a" style="width:400px;height:400px;bottom:-100px;right:-100px"></div>
+  <div class="slide-inner">
+    <div class="eyebrow reveal">Go-To-Market Strategy</div>
+    <h2 class="display-sm reveal d1">Growth Strategy</h2>
+    <div class="gtm-grid" style="margin-top:1.5rem">
+      <div class="phase-list">
+        <div class="phase reveal d1">
+          <div class="phase-n">1</div>
+          <div>
+            <div class="phase-t">Gaming Streamers &amp; VTubers</div>
+            <div class="phase-d">Highest tipping frequency and culture. Gaming and VTuber communities are already primed for digital gifting — lowest CAC, highest conversion.</div>
+          </div>
+        </div>
+        <div class="phase reveal d2">
+          <div class="phase-n">2</div>
+          <div>
+            <div class="phase-t">Finance Educators &amp; Regional Creators</div>
+            <div class="phase-d">India's massive vernacular creator economy is underserved. Hindi, Tamil, Telugu, and Kannada streamers want UPI-native tools — this is the mass market.</div>
+          </div>
+        </div>
+        <div class="phase reveal d3">
+          <div class="phase-n">3</div>
+          <div>
+            <div class="phase-t">Community-Led Referral Growth</div>
+            <div class="phase-d">Creator referral programs with revenue sharing. When creators see the economics, they convert colleagues. The product sells itself via the unit economics.</div>
+          </div>
+        </div>
+        <div class="phase reveal d4">
+          <div class="phase-n">4</div>
+          <div>
+            <div class="phase-t">Viral Loop via Live Alerts</div>
+            <div class="phase-d">Every FanTips alert shown on stream is a brand impression. Viewers who see the seamless UPI flow become the next creators — organic acquisition at zero cost.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="lead d2 reveal" style="color:rgba(167,139,250,.7);margin-bottom:2rem">The acquisition funnel is self-reinforcing — each creator attracts fans who become creators.</p>
+        <div class="funnel reveal d3">
+          <div class="funnel-row fr1">Gaming &amp; VTuber streamers — Phase 1 entry</div>
+          <div class="funnel-row fr2">Regional language creators — Phase 2 expansion</div>
+          <div class="funnel-row fr3">Creator referral network — organic growth loop</div>
+          <div class="funnel-row fr4">Viewer-to-creator pipeline — live alert virality</div>
+          <div class="funnel-row fr5">Brand partnerships — monetised at scale</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">10 / 13</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 11 — COMPETITIVE
+══════════════════════════════════════════════════ -->
+<section class="slide bg-mist" id="s11">
+  <div class="slide-inner">
+    <div class="eyebrow eyebrow-light reveal">Competitive Positioning</div>
+    <h2 class="display-sm reveal d1" style="color:var(--text-dk)">FanTips vs<br/><span style="color:var(--violet2)">Traditional Platforms</span></h2>
+    <div class="comp-grid">
+      <div>
+        <div class="comp-table-wrap reveal d2">
+          <table class="ct">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>YouTube SC</th>
+                <th>Streamlabs</th>
+                <th class="gold-h">FanTips ✦</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Platform Fee</td>
+                <td>30%</td>
+                <td>~25%</td>
+                <td style="color:var(--green);font-weight:700">4%</td>
+              </tr>
+              <tr>
+                <td>UPI-Native</td>
+                <td><span class="cross">✗</span></td>
+                <td><span class="cross">✗</span></td>
+                <td><span class="tick">✓</span></td>
+              </tr>
+              <tr>
+                <td>Instant Settlement</td>
+                <td><span class="cross">✗</span></td>
+                <td><span class="part">Partial</span></td>
+                <td><span class="tick">✓</span></td>
+              </tr>
+              <tr>
+                <td>OBS Integration</td>
+                <td><span class="cross">✗</span></td>
+                <td><span class="tick">✓</span></td>
+                <td><span class="tick">✓</span></td>
+              </tr>
+              <tr>
+                <td>GST-Ready Invoicing</td>
+                <td><span class="cross">✗</span></td>
+                <td><span class="cross">✗</span></td>
+                <td><span class="tick">✓</span></td>
+              </tr>
+              <tr>
+                <td>No Withdrawal Limit</td>
+                <td><span class="cross">✗</span></td>
+                <td><span class="cross">✗</span></td>
+                <td><span class="tick">✓</span></td>
+              </tr>
+              <tr>
+                <td>India-First Design</td>
+                <td><span class="cross">✗</span></td>
+                <td><span class="cross">✗</span></td>
+                <td><span class="tick">✓</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="adv-list">
+        <div class="adv-item reveal d2">
+          <div class="adv-ico">⚡</div>
+          <div>
+            <div class="adv-t">Instant Settlement — No Thresholds</div>
+            <div class="adv-d">Unlike platforms that hold creator funds for weeks, FanTips settles in real time to the creator's own Razorpay account with zero minimums.</div>
+          </div>
+        </div>
+        <div class="adv-item reveal d3">
+          <div class="adv-ico">🇮🇳</div>
+          <div>
+            <div class="adv-t">Built for India's UPI Infrastructure</div>
+            <div class="adv-d">No foreign payment cards, no wallet top-ups. Works with every UPI app already on the fan's phone — the lowest-friction payment possible.</div>
+          </div>
+        </div>
+        <div class="adv-item reveal d4">
+          <div class="adv-ico">🔒</div>
+          <div>
+            <div class="adv-t">Creator-Owned Financial Rail</div>
+            <div class="adv-d">Creators connect their own Razorpay. FanTips is a transparent overlay, not a gatekeeper — making deplatforming risk essentially zero.</div>
+          </div>
+        </div>
+        <div class="adv-item reveal d5">
+          <div class="adv-ico">📋</div>
+          <div>
+            <div class="adv-t">Built-In Indian Tax Compliance</div>
+            <div class="adv-d">Automated GST invoicing on just the 4% fee (not the full donation), plus reports aligned with Indian IT return requirements — a genuine moat.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num" style="color:#9CA3AF">11 / 13</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 12 — VISION
+══════════════════════════════════════════════════ -->
+<section class="slide bg-dark" id="s12">
+  <div class="orb orb-v" style="width:500px;height:500px;top:-100px;left:-100px"></div>
+  <div class="orb orb-a" style="width:350px;height:350px;bottom:-80px;right:-80px"></div>
+  <div class="slide-inner">
+    <div class="eyebrow reveal">Vision</div>
+    <h2 class="display-sm reveal d1">Building India's Creator<br/><span class="gold">Financial Infrastructure</span></h2>
+    <div class="vision-grid" style="margin-top:2.5rem">
+      <div class="vision-rings reveal d2" aria-hidden="true">
+        <div class="ring ring-0">FanTips</div>
+        <div class="ring ring-1"></div>
+        <div class="ring ring-2"></div>
+        <div class="ring ring-3"></div>
+      </div>
+      <div>
+        <p class="lead reveal d2" style="color:rgba(167,139,250,.75)">FanTips starts with the transaction layer and evolves into a complete creator operating system — the financial backbone of India's live economy.</p>
+        <div class="vis-pillars">
+          <div class="vis-p reveal d2">
+            <div class="vis-p-ico">💳</div>
+            <div>
+              <div class="vis-p-t">Payments Layer</div>
+              <div class="vis-p-d">UPI-native tipping as the foundation — instant, low-cost, compliant transactions for every creator in India.</div>
+            </div>
+          </div>
+          <div class="vis-p reveal d3">
+            <div class="vis-p-ico">🎯</div>
+            <div>
+              <div class="vis-p-t">Engagement Tools</div>
+              <div class="vis-p-d">OBS alerts, leaderboards, donation goals, subscriber milestones — a full engagement suite that monetises audience love.</div>
+            </div>
+          </div>
+          <div class="vis-p reveal d4">
+            <div class="vis-p-ico">🛒</div>
+            <div>
+              <div class="vis-p-t">Live Commerce</div>
+              <div class="vis-p-d">From tipping to buying — enabling creators to sell products, merchandise, and digital goods directly in-stream at near-zero friction.</div>
+            </div>
+          </div>
+          <div class="vis-p reveal d5">
+            <div class="vis-p-ico">📈</div>
+            <div>
+              <div class="vis-p-t">Analytics &amp; Creator Fintech</div>
+              <div class="vis-p-d">Revenue forecasting, audience intelligence, tax optimization, and creator banking — the full financial stack for professional Indian creators.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">12 / 13</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 13 — CLOSING
+══════════════════════════════════════════════════ -->
+<section class="slide" id="s13" style="background:#060410">
+  <div class="orb orb-v" style="width:700px;height:700px;top:-200px;left:50%;transform:translateX(-50%)"></div>
+  <div class="slide-inner">
+    <div class="close-wrap">
+      <div class="eyebrow reveal" style="justify-content:center">The Future Is Direct</div>
+      <h2 class="close-title reveal d1">
+        Creator Monetization<br/><span class="gold">Starts Here.</span>
+      </h2>
+      <div class="close-points reveal d2">
+        <div class="cp">
+          <div class="cp-dot d-v"></div>
+          <div class="cp-txt"><strong>India's livestream economy is exploding</strong> — ₹20.78L Cr market by 2030 with 78.95% of streaming revenue in live video.</div>
+        </div>
+        <div class="cp">
+          <div class="cp-dot d-a"></div>
+          <div class="cp-txt"><strong>Existing platforms leak massive creator revenue</strong> — 30–50% disappears in fees, taxes, and OS penalties before creators are paid.</div>
+        </div>
+        <div class="cp">
+          <div class="cp-dot d-g"></div>
+          <div class="cp-txt"><strong>UPI enables a fundamentally better system</strong> — 20 billion monthly transactions prove the infrastructure is ready and the habit is formed.</div>
+        </div>
+        <div class="cp">
+          <div class="cp-dot d-r"></div>
+          <div class="cp-txt"><strong>FanTips dramatically increases creator income</strong> — 57% more take-home pay per tip, instant settlement, and full Indian tax compliance built-in.</div>
+        </div>
+      </div>
+      <div class="final-quote reveal d3">
+        "The biggest creator companies will own the transaction rails."
+      </div>
+      <a href="https://fantips.live" class="final-cta reveal d4">
+        Join FanTips.live &nbsp; →
+      </a>
+    </div>
+  </div>
+  <div class="slide-num">13 / 13</div>
+</section>
+
+<script>
+/* ── DOT NAV ─────────────────────────────────── */
+const slides = document.querySelectorAll('.slide');
+const dotNav = document.getElementById('dotNav');
+
+slides.forEach((s,i)=>{
+  const b = document.createElement('button');
+  b.className = 'dot' + (i===0?' active':'');
+  b.title = 'Slide '+(i+1);
+  b.onclick = ()=>{ s.scrollIntoView({behavior:'smooth'}); };
+  dotNav.appendChild(b);
+});
+
+/* ── INTERSECTION OBSERVER — dots + reveal ─── */
+const revealObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+    }
+  });
+},{threshold:.1});
+
+const dotObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.dot').forEach((d,i)=>{
+        d.classList.toggle('active', slides[i]===e.target);
+      });
+    }
+  });
+},{threshold:.5});
+
+slides.forEach(s=>{
+  revealObs.observe(s);
+  dotObs.observe(s);
+});
+
+/* fire reveals on first load */
+slides[0].querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+
+/* ── PARALLAX ORBS ───────────────────────────── */
+document.addEventListener('mousemove',e=>{
+  const x=(e.clientX/window.innerWidth-.5)*18;
+  const y=(e.clientY/window.innerHeight-.5)*18;
+  document.querySelectorAll('.orb').forEach((o,i)=>{
+    const f=(i%3+1)*.35;
+    o.style.transform=`translate(${x*f}px,${y*f}px)`;
+  });
+});
+
+/* ── KEYBOARD NAV ────────────────────────────── */
+let cur=0;
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowRight'){
+    cur=Math.min(cur+1,slides.length-1);
+    slides[cur].scrollIntoView({behavior:'smooth'});
+  } else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){
+    cur=Math.max(cur-1,0);
+    slides[cur].scrollIntoView({behavior:'smooth'});
+  }
+});
+
+/* sync cur index to dot observer */
+dotObs2 = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      cur=[...slides].indexOf(e.target);
+    }
+  });
+},{threshold:.5});
+slides.forEach(s=>dotObs2.observe(s));
+</script>
+</body>
+</html>
